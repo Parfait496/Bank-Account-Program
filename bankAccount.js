@@ -45,16 +45,38 @@ class BankAccount {
     return `Withdrawals: ${withdrawals}`
   }
 }
+  const myAccount = new BankAccount();
 
-const myAccount = new BankAccount();
+  function updateBalance() {
+      document.getElementById("balanceDisplay").textContent =
+        myAccount.checkBalance();
+    }
 
-myAccount.deposit(500);
-myAccount.withdraw(200);
-myAccount.deposit(1000);
-myAccount.withdraw(200);
-myAccount.deposit(2000);
-myAccount.withdraw(200);
-myAccount.checkBalance()
+    function handleDeposit() {
+      const amount = Number(document.getElementById("amountInput").value);
+      const result = myAccount.deposit(amount);
+      document.getElementById("output").textContent = result;
+      updateBalance();
+    }
+
+    function handleWithdraw() {
+      const amount = Number(document.getElementById("amountInput").value);
+      const result = myAccount.withdraw(amount);
+      document.getElementById("output").textContent = result;
+      updateBalance();
+    }
+
+    function showDeposits() {
+      document.getElementById("output").textContent =
+        myAccount.listAllDeposits();
+    }
+
+    function showWithdrawals() {
+      document.getElementById("output").textContent =
+        myAccount.listAllWithdrawals();
+    }
+
+    updateBalance();
 
 
 
